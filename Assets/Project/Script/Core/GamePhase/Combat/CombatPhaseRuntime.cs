@@ -13,25 +13,37 @@ namespace Core.GamePhase
             base.OnPhaseBegin(phase);
             currentPhase = phase;
             ennemieCount = 3;
-            if (currentPhase == null)
-                return;
             Debug.Log("Starting Combat Phase");
         }
 
         public void EnnemieDown()
         {
+            if (currentPhase == null)
+                return;
+
+            ennemieCount--;
+            Debug.Log(ennemieCount + " : ennemie");
+
+            // Temporary: finish after the last simulated KO.
+            if (ennemieCount <= 0)
+                Complete(true);
+        }
+
+        public void Defeat()
+        {
+            Complete(false);
+        }
+
+        private void Complete(bool result)
+        {
             var phase = currentPhase;
             if (phase == null)
-            {
-                Debug.Log("Not Combat Phase");
                 return;
-            }
-            Debug.Log(ennemieCount + " : ennemie");
-            ennemieCount--;
-            if (ennemieCount < 0)
-                phase.SetResult(true);
+
+            currentPhase = null;
+            phase.SetResult(result);
         }
-        
+
         protected override void OnPhaseEnd(CombatPhase phase)
         {
             base.OnPhaseEnd(phase);

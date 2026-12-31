@@ -1,5 +1,4 @@
 using Core.GamePhase;
-using Helteix.Tools.Phases;
 using UnityEngine;
 using Utilities;
 
@@ -7,39 +6,53 @@ namespace Core
 {
     public class GameManager : MonoBehaviour
     {
-        private async void Awake()
-        {
-            PhaseFlow.Run<RunSetupPhase>(StartFestival);
-        }
+        [SerializeField, Min(1)] private int festivalCount = 3;
+        [SerializeField, Min(1)] private int artistsPerFestival = 4;
 
-        private async Awaitable StartFestival()
+        private async void Start()
         {
-            PhaseFlow.Run<FestivalSetupPhase>(SetupCombat);
-        }
+            if (!await PhaseFlow.Run<RunSetupPhase>())
+                return;
 
-        private async Awaitable SetupCombat()
-        {
-            PhaseFlow.Run<SetupCombatPhase>(StartCombat);
-        }
-        
-        private async Awaitable StartCombat()
-        {
-            PhaseFlow.Run<CombatPhase>(Result);
-        }
+            for (int festival = 0; festival < festivalCount; festival++)
+            {
+                Debug.Log($"Festival {festival + 1}/{festivalCount}");
 
-        private async Awaitable Result()
-        {
-            PhaseFlow.Run<ResultPhase>(ShopSetupPhase);
-        }
+                if (!await PhaseFlow.Run<FestivalSetupPhase>())
+                    return;
 
-        private async Awaitable ShopSetupPhase()
-        {
-            PhaseFlow.Run<ShopSetupPhase>(ShopPhase);
-        }
+                for (int artist = 0; artist < artistsPerFestival; artist++)
+                {
+                    Debug.Log($"Artist {artist + 1}/{artistsPerFestival}");
 
-        private async Awaitable ShopPhase()
-        {
-            PhaseFlow.Run<ShopPhase>().
+                    if (!await PhaseFlow.Run<SetupCombatPhase>())
+                        return;
+
+                    if (!await PhaseFlow.Run<CombatPhase>())
+                    {
+                        await PhaseFlow.Run<GameOverPhase>();
+                        return;
+                    }
+
+                    if (!await PhaseFlow.Run<ResultPhase>())
+                        return;
+
+                    // No shop after the last artist of a festival.
+                    if (artist + 1 == artistsPerFestival)
+                        continue;
+
+                    if (!await PhaseFlow.Run<ShopSetupPhase>())
+                        return;
+
+                    if (!await PhaseFlow.Run<ShopPhase>())
+                        return;
+                }
+
+                if (!await PhaseFlow.Run<FestivalEndPhase>())
+                    return;
+            }
+
+            await PhaseFlow.Run<VictoryPhase>();
         }
     }
 }
