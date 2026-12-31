@@ -23,8 +23,7 @@ namespace Core.GamePhase
 
             ennemieCount--;
             Debug.Log(ennemieCount + " : ennemie");
-
-            // Temporary: finish after the last simulated KO.
+            
             if (ennemieCount <= 0)
                 Complete(true);
         }

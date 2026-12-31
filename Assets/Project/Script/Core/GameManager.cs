@@ -37,7 +37,6 @@ namespace Core
                     if (!await PhaseFlow.Run<ResultPhase>())
                         return;
 
-                    // No shop after the last artist of a festival.
                     if (artist + 1 == artistsPerFestival)
                         continue;
 
