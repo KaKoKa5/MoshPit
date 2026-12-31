@@ -2,7 +2,9 @@
     "name": "Gameplay",
     "rootNamespace": "",
     "references": [
-        "GUID:8cb3bbd2d56237f489ae2339bb21a737"
+        "GUID:8cb3bbd2d56237f489ae2339bb21a737",
+        "GUID:218d83f778a79c74791573f907cb34c7",
+        "GUID:f37c9c5cafaaade478aa84b1cda60ef0"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
