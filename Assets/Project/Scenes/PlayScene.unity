@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 603045176}
   - component: {fileID: 603045178}
   - component: {fileID: 1968300001}
+  - component: {fileID: 1968300301}
   m_Layer: 0
   m_Name: GameLogic
   m_TagString: Untagged
@@ -423,7 +424,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72175ae12da64b958633c8d2c47fa1f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Core.GameManager
-  festivalCount: 3
+  festivals:
+  - {fileID: 11400000, guid: c611e3eca8ef16404a6a2391a0980288, type: 2}
+  - {fileID: 11400000, guid: e2a146ecbecc99bdd9216fd9614de592, type: 2}
+  - {fileID: 11400000, guid: 02074d2e84c4ab85c75fb1446478dd65, type: 2}
+  festivalRuntime: {fileID: 603045176}
   artistsPerFestival: 4
 --- !u!114 &603045178
 MonoBehaviour:
@@ -1611,6 +1616,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1968300206}
   m_CullTransparentMesh: 1
+--- !u!114 &1968300301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603045174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f52773aa17c145388ca2ccac7b06cbd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Core.GamePhase.FestivalVisuel
+  festivalImage: {fileID: 0}
+  publicImage: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3eda7d5a202484a89019709025d2dbd, type: 3}
+  m_Name: DebugFestival3
+  m_EditorClassIdentifier: Core::Core.Data.FestivalData
+  <NameOfFestival>k__BackingField: Debug Festival 3
+  <FestivalImageBG>k__BackingField: {fileID: 0}
+  <PublicVisuel>k__BackingField: {fileID: 0}
+  <DifficultyOfTheFestival>k__BackingField: {fileID: 11400000, guid: bf46570971c1285f4ff380a46d7b5a1f, type: 2}
+  <FestivalArtists>k__BackingField:
+  - {fileID: 11400000, guid: c8305f6b8a9ec618c05f237945ca6764, type: 2}
+  - {fileID: 11400000, guid: 00e8a45ac2e46f8c74e2e80e22e6c34c, type: 2}
+  - {fileID: 11400000, guid: 581713d9d920d1d7d07b3ed4d62927c4, type: 2}
+  - {fileID: 11400000, guid: 6ad880c9beb287bf45321a4cb51297b3, type: 2}
+  - {fileID: 11400000, guid: cf72f060a307f85683da5b8ba222689b, type: 2}
+  <EnnemyDatas>k__BackingField:
+  - {fileID: 11400000, guid: db3e0a9011fbbf8a64aef9e9eb14dd8d, type: 2}

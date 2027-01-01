@@ -6,14 +6,16 @@ using UnityEngine.UI;
 
 namespace Core.GamePhase
 {
+    [RequireComponent(typeof(FestivalRuntime))]
     public class FestivalVisuel : MonoBehaviour
     {
-        private FestivalRuntime  festivalRuntime;
-        
-        private string festivalName;
-        private Image festivalImage;
-        private Sprite publicVisuel;
-        private List<ArtistData> festivalArtists;
+        private FestivalRuntime festivalRuntime;
+
+        [SerializeField] private Image festivalImage;
+        [SerializeField] private Image publicImage;
+
+        public IReadOnlyList<ArtistData> FestivalArtists { get; private set; } =
+            Array.Empty<ArtistData>();
 
         private void Awake()
         {
@@ -22,37 +24,36 @@ namespace Core.GamePhase
 
         private void OnEnable()
         {
-            if (festivalRuntime != null)
-            {
-                festivalRuntime.OnFestivalBegin += SetupVisuel;
-                festivalRuntime.OnFestivalEnd += ClearVisuel;
-            }
+            festivalRuntime.OnFestivalBegin += SetupVisuel;
+            festivalRuntime.OnFestivalEnd += ClearVisuel;
         }
 
         private void OnDisable()
         {
-            if (festivalRuntime != null)
-            {
-                festivalRuntime.OnFestivalBegin -= SetupVisuel;
-                festivalRuntime.OnFestivalEnd -= ClearVisuel;
-            }
+            festivalRuntime.OnFestivalBegin -= SetupVisuel;
+            festivalRuntime.OnFestivalEnd -= ClearVisuel;
         }
-
 
         private void SetupVisuel(FestivalData dataVisuel)
         {
-            festivalName = dataVisuel.NameOfFestival;
-            festivalImage = dataVisuel.FestivalImageBG;
-            publicVisuel = dataVisuel.PublicVisuel;
-            festivalArtists = dataVisuel.FestivalArtists;
+            if (festivalImage != null)
+                festivalImage.sprite = dataVisuel.FestivalImageBG;
+
+            if (publicImage != null)
+                publicImage.sprite = dataVisuel.PublicVisuel;
+
+            FestivalArtists = festivalRuntime.SelectedArtists;
         }
 
         private void ClearVisuel(FestivalData obj)
         {
-            festivalName = null;
-            festivalImage = null;
-            publicVisuel = null;
-            festivalArtists = null;
+            if (festivalImage != null)
+                festivalImage.sprite = null;
+
+            if (publicImage != null)
+                publicImage.sprite = null;
+
+            FestivalArtists = Array.Empty<ArtistData>();
         }
     }
 }

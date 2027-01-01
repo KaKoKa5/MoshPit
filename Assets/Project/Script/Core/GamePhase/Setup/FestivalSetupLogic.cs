@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Core.Data;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Core.GamePhase
 {
@@ -19,13 +18,19 @@ namespace Core.GamePhase
             artistPlayList.Clear();
             festivalMusicData.Clear();
 
+            if (FestivalData == null || FestivalData.FestivalArtists == null || maxMusics <= 0)
+            {
+                Debug.LogError("Invalid festival configuration");
+                return false;
+            }
+
             var artistAvailable = new List<ArtistData>();
 
             foreach (var artist in FestivalData.FestivalArtists)
             {
                 if (artist != null && 
                     artist.artistPlayList != null && 
-                    artist.artistPlayList.Count > 0 &&
+                    artist.artistPlayList.Exists(music => music != null) &&
                     !artistAvailable.Contains(artist))
                 {
                     artistAvailable.Add(artist);
@@ -44,10 +49,11 @@ namespace Core.GamePhase
                 ArtistData artist = artistAvailable[artistIndex];
                 artistAvailable.RemoveAt(artistIndex);
                 
-                int musicIndex = Random.Range(0, artist.artistPlayList.Count);
+                var availableMusics = artist.artistPlayList.FindAll(music => music != null);
+                int musicIndex = Random.Range(0, availableMusics.Count);
                 
                 artistPlayList.Add(artist);
-                festivalMusicData.Add(artist.artistPlayList[musicIndex]);
+                festivalMusicData.Add(availableMusics[musicIndex]);
             }
             
             return true;

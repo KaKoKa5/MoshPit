@@ -6,10 +6,13 @@ namespace Utilities
 {
     public static class PhaseFlow
     {
-        public static async Awaitable<bool> Run<T>()
-            where T : Phase<bool>, new()
+        public static Awaitable<bool> Run<T>() where T : Phase<bool>, new()
         {
-            var phase = new T();
+            return Run(new T());
+        }
+
+        public static async Awaitable<bool> Run<T>(T phase) where T : Phase<bool>
+        {
             Debug.Log($"Starting {typeof(T).Name}");
             var completed = await phase.Run();
 

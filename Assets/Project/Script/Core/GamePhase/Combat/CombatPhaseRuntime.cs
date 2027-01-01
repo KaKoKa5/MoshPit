@@ -12,7 +12,7 @@ namespace Core.GamePhase
         {
             base.OnPhaseBegin(phase);
             currentPhase = phase;
-            ennemieCount = 3;
+            ennemieCount = phase.Combat.Ennemies.Count;
             Debug.Log("Starting Combat Phase");
         }
 

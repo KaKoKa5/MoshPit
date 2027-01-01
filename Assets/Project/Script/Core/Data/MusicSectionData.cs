@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Core.Data
 {
-    [CreateAssetMenu(menuName = "Section Data")]
-    public class MusicSectionData : ScriptableObject
+    [System.Serializable]
+    public class MusicSectionData
     {
         [field:SerializeField] public string SectionName { get; private set; }
         [field:SerializeField] public float StartTime { get; private set; }
