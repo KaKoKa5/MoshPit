@@ -11,7 +11,5 @@ namespace Core.Data
         [field:SerializeField] public int EnnemyHealth{ get; private set;}
         [field:SerializeField] public int EnnemyDammage{ get; private set;}
         [field:SerializeField] public float NoteSpeed{ get; private set;}
-        
-
     }
 }
