@@ -13,7 +13,7 @@ namespace Core.PoolObjectSysteme
         private static readonly Dictionary<GameObject, ObjectPool<GameObject>> Pools = new();
 
         private static Transform poolRoot;
-        private static int poolSceneHandle = -1;
+        private static SceneHandle poolSceneHandle = SceneHandle.None;
 
         public static void Prewarm(GameObject prefab, int count)
         {
@@ -31,7 +31,6 @@ namespace Core.PoolObjectSysteme
                 pool.Release(instance);
         }
 
-        // UI: set the parent and configure the note before OnEnable.
         public static GameObject Get(GameObject prefab, Transform parent, Action<GameObject> setup = null)
         {
             var instance = Prepare(prefab, parent);
@@ -40,7 +39,6 @@ namespace Core.PoolObjectSysteme
             return Activate(instance, setup);
         }
 
-        // World space: enemies, particles, etc.
         public static GameObject Get(GameObject prefab, Vector3 position, Quaternion rotation,
             Transform parent = null, Action<GameObject> setup = null)
         {
@@ -89,9 +87,6 @@ namespace Core.PoolObjectSysteme
         {
             if (poolRoot != null)
                 return poolRoot;
-
-            // MOSHPIT uses a single gameplay scene. The inactive root keeps
-            // prewarmed UI objects disabled until a caller configures them.
             var root = new GameObject("[PrefabPool]");
             root.SetActive(false);
             poolRoot = root.transform;
@@ -147,7 +142,6 @@ namespace Core.PoolObjectSysteme
                 !Pools.TryGetValue(pooled.Source, out var pool))
                 return;
 
-            // Mark it returned before disabling it, preventing a second release.
             pooled.IsRented = false;
             pool.Release(instance);
         }
@@ -157,7 +151,7 @@ namespace Core.PoolObjectSysteme
         {
             Pools.Clear();
             poolRoot = null;
-            poolSceneHandle = -1;
+            poolSceneHandle = SceneHandle.None;
 
             SceneManager.sceneUnloaded -= OnSceneUnloaded;
             SceneManager.sceneUnloaded += OnSceneUnloaded;
@@ -168,10 +162,9 @@ namespace Core.PoolObjectSysteme
             if (scene.handle != poolSceneHandle)
                 return;
 
-            // Unity destroys the scene's root and its pooled objects.
             Pools.Clear();
             poolRoot = null;
-            poolSceneHandle = -1;
+            poolSceneHandle = SceneHandle.None;
         }
     }
 }
