@@ -11,8 +11,8 @@ namespace Core.GamePhase
         [SerializeField] private FestivalData data;
         private FestivalSetupPhase currentPhase;
         
-        public event Action OnFestivalBegin;
-        public event Action OnFestivalEnd;
+        public event Action<FestivalData> OnFestivalBegin;
+        public event Action<FestivalData> OnFestivalEnd;
 
         private void Awake()
         {
@@ -21,8 +21,9 @@ namespace Core.GamePhase
         protected override void OnPhaseBegin(FestivalSetupPhase phase)
         {
             base.OnPhaseBegin(phase);
-            logic.SetupFestival();
+            logic.SetupFestival(4);
             currentPhase = phase;
+            OnFestivalBegin?.Invoke(data);
             Debug.Log("Festival Setup Started");
         }
 
@@ -40,7 +41,7 @@ namespace Core.GamePhase
         protected override void OnPhaseEnd(FestivalSetupPhase phase)
         {
             base.OnPhaseEnd(phase);
-
+            OnFestivalEnd?.Invoke(data);
             currentPhase = null;
             Debug.Log("Festival Setup Finished");
         }

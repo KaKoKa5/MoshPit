@@ -8,11 +8,6 @@ namespace Core.GamePhase
     public class FestivalSetupLogic
     {
         private readonly FestivalData FestivalData;
-        private string festivalName;
-        private Image festivalImage;
-        private Sprite publicVisuel;
-        private List<ArtistData> festivalArtists;
-
         private readonly List<ArtistData> artistPlayList;
         private readonly List<MusicData> festivalMusicData;
         
@@ -20,18 +15,6 @@ namespace Core.GamePhase
         public IReadOnlyList<MusicData> SelectedMusics => festivalMusicData;
         
         public FestivalSetupLogic(FestivalData festivalData) => this.FestivalData = festivalData;
-        
-        public void SetupFestival()
-        {
-            
-            festivalName = FestivalData.NameOfFestival;
-            festivalImage = FestivalData.FestivalImageBG;
-            publicVisuel = FestivalData.PublicVisuel;
-            festivalArtists = FestivalData.FestivalArtists;
-            
-            festivalMusicData.Clear();
-        }
-
         public bool SetupFestival(int maxMusics)
         {
             artistPlayList.Clear();
