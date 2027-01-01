@@ -8,9 +8,8 @@ namespace Core.GamePhase
     public class FestivalSetupLogic
     {
         private readonly FestivalData FestivalData;
-        private readonly List<ArtistData> artistPlayList;
-        private readonly List<MusicData> festivalMusicData;
-        
+        private readonly List<ArtistData> artistPlayList =  new List<ArtistData>();
+        private readonly List<MusicData> festivalMusicData = new List<MusicData>();
         public IReadOnlyList<ArtistData> SelectedArtists => artistPlayList;
         public IReadOnlyList<MusicData> SelectedMusics => festivalMusicData;
         
@@ -41,8 +40,8 @@ namespace Core.GamePhase
 
             for (int i = 0; i < maxMusics; i++)
             {
-                int artistIndex = Random.Range(0, artistPlayList.Count);
-                ArtistData artist = artistPlayList[artistIndex];
+                int artistIndex = Random.Range(0, artistAvailable.Count);
+                ArtistData artist = artistAvailable[artistIndex];
                 artistAvailable.RemoveAt(artistIndex);
                 
                 int musicIndex = Random.Range(0, artist.artistPlayList.Count);
@@ -52,11 +51,6 @@ namespace Core.GamePhase
             }
             
             return true;
-        }
-
-        public bool SetupDifficulty()
-        {
-            
         }
     }
 }

@@ -1,3 +1,4 @@
+using Core.Data;
 using Core.GamePhase;
 using UnityEngine;
 using Utilities;
@@ -6,6 +7,8 @@ namespace Core
 {
     public class GameManager : MonoBehaviour
     {
+        [SerializeField] private FestivalData[] festivals;
+        
         [SerializeField, Min(1)] private int festivalCount = 3;
         [SerializeField, Min(1)] private int artistsPerFestival = 4;
 
@@ -14,7 +17,7 @@ namespace Core
             if (!await PhaseFlow.Run<RunSetupPhase>())
                 return;
 
-            for (int festival = 0; festival < festivalCount; festival++)
+            for (int festival = 0; festival < festivals.Length; festival++)
             {
                 Debug.Log($"Festival {festival + 1}/{festivalCount}");
 
