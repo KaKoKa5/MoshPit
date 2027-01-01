@@ -1,3 +1,4 @@
+using System;
 using Core.Data;
 using Core.GamePhase;
 using UnityEngine;
@@ -9,6 +10,10 @@ namespace Core
     {
         [SerializeField] private FestivalData[] festivals;
         [SerializeField] private FestivalRuntime festivalRuntime;
+        [SerializeField] private PlayerSettingsData playerSettings;
+
+        public event Action<bool> RunFinished;
+        public PlayerRuntime Player { get; private set; }
         [SerializeField, Min(1)] private int artistsPerFestival = 4;
 
         private async void Start()
@@ -22,6 +27,9 @@ namespace Core
 
             if (!await PhaseFlow.Run<RunSetupPhase>())
                 return;
+
+            var player = new PlayerRuntime(playerSettings);
+            Player = player;
 
             for (int festival = 0; festival < festivals.Length; festival++)
             {
@@ -45,9 +53,10 @@ namespace Core
                         if (!await PhaseFlow.Run(setup))
                             return;
 
-                        if (!await PhaseFlow.Run(new CombatPhase(setup.Combat)))
+                        if (!await PhaseFlow.Run(new CombatPhase(setup.Combat, player)))
                         {
                             await PhaseFlow.Run<GameOverPhase>();
+                            RunFinished?.Invoke(false);
                             return;
                         }
 
@@ -66,6 +75,8 @@ namespace Core
 
                     if (!await PhaseFlow.Run<FestivalEndPhase>())
                         return;
+
+                    player.Refill();
                 }
                 finally
                 {
@@ -73,7 +84,8 @@ namespace Core
                 }
             }
 
-            await PhaseFlow.Run<VictoryPhase>();
+            if (await PhaseFlow.Run<VictoryPhase>())
+                RunFinished?.Invoke(true);
         }
     }
 }

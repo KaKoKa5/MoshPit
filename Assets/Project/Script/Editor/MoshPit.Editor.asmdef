@@ -1,0 +1,9 @@
+{
+    "name": "MoshPit.Editor",
+    "rootNamespace": "MoshPit.Editor",
+    "references": ["Core"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true
+}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DebugTrack2A
   m_EditorClassIdentifier: Core::Core.Data.MusicData
   <MusicName>k__BackingField: Debug Track 2A
-  <Clip>k__BackingField: {fileID: 0}
+  <Clip>k__BackingField: {fileID: 8300000, guid: d0176425c7d25eb43beb122660d4f491, type: 3}
   <BPM>k__BackingField: 120
   <SectionData>k__BackingField: []
   <NoteGroupData>k__BackingField: []

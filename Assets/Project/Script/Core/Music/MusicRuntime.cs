@@ -1,5 +1,6 @@
 using System;
 using Core.GamePhase;
+using Core.Data;
 using Helteix.Tools.Phases.Listeners;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace Core.Music
 
         [Header("Timing")]
         [SerializeField, Min(0.1f)] private float preRollDuration = 1.1f;
+        [SerializeField] private RhythmSettingsData rhythmSettings;
 
         [Header("Debug")]
         [SerializeField] private AudioClip debugClip;
@@ -23,6 +25,7 @@ namespace Core.Music
         public bool HasMusic { get; private set; }
         public double MusicTime => HasMusic ? AudioSettings.dspTime - startTime : 0d;
         public double Duration { get; private set; }
+        public AudioClip CurrentClip => HasMusic && audioSource != null ? audioSource.clip : null;
         public bool HasFinished => HasMusic && MusicTime >= Duration;
 
         public event Action OnMusicFinished;
@@ -38,16 +41,18 @@ namespace Core.Music
                 Debug.Log($"Using debug clip for {phase.Combat.Music.MusicName}");
             }
 
-            PlayMusic(clip);
+            float lead = rhythmSettings == null ? preRollDuration :
+                rhythmSettings.ApproachForSpeed(phase.Combat.NoteSpeed) + 0.1f;
+            PlayMusic(clip, lead);
         }
 
-        public void PlayMusic(AudioClip clip)
+        public void PlayMusic(AudioClip clip, float minimumLead = 0f)
         {
             StopMusic();
 
-            if (clip == null)
+            if (clip == null || clip.samples <= 0 || clip.frequency <= 0)
             {
-                Debug.LogWarning("No music assigned. Debug combat stays available.");
+                Debug.LogWarning("No valid music assigned to this MusicData or Debug Clip.");
                 return;
             }
 
@@ -61,7 +66,7 @@ namespace Core.Music
             audioSource.clip = clip;
 
             Duration = (double)clip.samples / clip.frequency;
-            startTime = AudioSettings.dspTime + Mathf.Max(0.1f, preRollDuration);
+            startTime = AudioSettings.dspTime + Mathf.Max(0.1f, preRollDuration, minimumLead);
 
             audioSource.PlayScheduled(startTime);
             HasMusic = true;
@@ -75,14 +80,24 @@ namespace Core.Music
             if (!HasMusic)
                 return;
 
-            debugMusicTime = MusicTime;
+            debugMusicTime = Math.Min(MusicTime, Duration);
 
-            if (!finishNotified && HasFinished)
+            CheckFinished();
+        }
+
+        public bool CheckFinished()
+        {
+            if (!HasFinished)
+                return false;
+
+            if (!finishNotified)
             {
                 finishNotified = true;
                 Debug.Log("Music Finished");
                 OnMusicFinished?.Invoke();
             }
+
+            return true;
         }
 
         public void StopMusic()

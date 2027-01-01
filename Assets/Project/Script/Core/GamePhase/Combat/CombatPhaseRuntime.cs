@@ -1,3 +1,5 @@
+using Core.Music;
+using Core.Utilities;
 using Helteix.Tools.Phases.Listeners;
 using UnityEngine;
 
@@ -6,32 +8,50 @@ namespace Core.GamePhase
     public class CombatPhaseRuntime : MonoPhaseListener<CombatPhase>
     {
         private CombatPhase currentPhase;
-        private int ennemieCount;
+        private CombatLogic logic;
+
+        public CombatRuntime Combat => currentPhase?.Combat;
+        public PlayerRuntime Player => currentPhase?.Player;
+        public string Feedback { get; private set; }
 
         protected override void OnPhaseBegin(CombatPhase phase)
         {
             base.OnPhaseBegin(phase);
             currentPhase = phase;
-            ennemieCount = phase.Combat.Ennemies.Count;
-            Debug.Log("Starting Combat Phase");
+            logic = new CombatLogic(phase.Combat, phase.Player);
+            Feedback = "GET READY";
         }
 
+        public void ResolveNote(TimingResult timing, TypeOfEnum.NoteType? note, bool hasDefense)
+        {
+            if (currentPhase == null)
+                return;
+
+            Feedback = logic.Resolve(timing, note, hasDefense);
+
+            if (!currentPhase.Player.IsAlive)
+                Complete(false);
+        }
+
+        // Debug button: does not finish the song after the last KO anymore.
         public void EnnemieDown()
         {
             if (currentPhase == null)
                 return;
 
-            ennemieCount--;
-            Debug.Log(ennemieCount + " : ennemie");
-            
-            if (ennemieCount <= 0)
-                Complete(true);
+            logic.DebugKnockOut();
+            Feedback = currentPhase.Combat.IsBonus ? "BONUS!" : "KO";
         }
 
-        public void Defeat()
+        public void FinishSong()
         {
-            Complete(false);
+            if (currentPhase == null)
+                return;
+
+            Complete(currentPhase.Player.IsAlive && currentPhase.Combat.IsBonus);
         }
+
+        public void Defeat() => Complete(false);
 
         private void Complete(bool result)
         {
@@ -47,6 +67,7 @@ namespace Core.GamePhase
         {
             base.OnPhaseEnd(phase);
             currentPhase = null;
+            logic = null;
             Debug.Log("Finished Combat Phase");
         }
     }

@@ -1,0 +1,7 @@
+{
+    "name": "MoshPit.EditModeTests",
+    "references": ["Core"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
