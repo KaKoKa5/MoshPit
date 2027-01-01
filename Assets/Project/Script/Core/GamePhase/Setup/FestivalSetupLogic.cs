@@ -53,5 +53,10 @@ namespace Core.GamePhase
             
             return true;
         }
+
+        public bool SetupDifficulty()
+        {
+            
+        }
     }
 }

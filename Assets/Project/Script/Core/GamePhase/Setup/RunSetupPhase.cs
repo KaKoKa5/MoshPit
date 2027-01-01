@@ -8,7 +8,6 @@ namespace Core.GamePhase
     {
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            // Temporary: advance on the next frame until this system is implemented.
             await Awaitable.NextFrameAsync(token);
             return true;
         }
