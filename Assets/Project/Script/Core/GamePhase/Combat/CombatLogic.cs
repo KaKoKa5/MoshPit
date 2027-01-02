@@ -1,6 +1,5 @@
 using Core.Music;
 using Core.Utilities;
-using UnityEngine;
 
 namespace Core.GamePhase
 {
@@ -42,18 +41,21 @@ namespace Core.GamePhase
 
             var enemy = combat.CurrentEnemy;
             if (note.Value == TypeOfEnum.NoteType.Defense)
-                return $"{label}  BLOCK";
+            {
+                int restored = timing == TimingResult.Perfect ? player.RestoreArmor(player.ArmorOnPerfectBlock) : 0;
+                return restored > 0 ? $"{label}  BLOCK +{restored} ARMOR" : $"{label}  BLOCK";
+            }
 
             // The player picked attack instead of the simultaneous defense.
             // Damage still applies even if the punch is also a KO.
             if (hasDefense)
                 player.TakeDamage(enemy.Damage);
 
-            int damage = player.BaseDamage * Mathf.Max(1, combat.Combo);
+            int damage = player.CalculateDamage(combat.Combo);
             enemy.TakeDamage(damage);
             if (combat.AdvanceEnemy())
             {
-                player.Earn(player.KoReward);
+                player.RewardKo();
                 return combat.IsBonus ? $"{label}  KO - BONUS!" : $"{label}  KO";
             }
 
@@ -68,7 +70,7 @@ namespace Core.GamePhase
 
             enemy.TakeDamage(enemy.Health);
             if (combat.AdvanceEnemy())
-                player.Earn(player.KoReward);
+                player.RewardKo();
         }
     }
 }

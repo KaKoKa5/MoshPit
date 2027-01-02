@@ -432,6 +432,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 02074d2e84c4ab85c75fb1446478dd65, type: 2}
   festivalRuntime: {fileID: 603045176}
   playerSettings: {fileID: 11400000, guid: 28bb2bd9e0e4ba15a292b2fee68165a7, type: 2}
+  shopSettings: {fileID: 11400000, guid: 54ec3d5c0253d8c30bd1280b81bf09b1, type: 2}
   artistsPerFestival: 4
 --- !u!114 &603045178
 MonoBehaviour:

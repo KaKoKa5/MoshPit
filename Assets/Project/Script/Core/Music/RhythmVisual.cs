@@ -17,6 +17,7 @@ namespace Core.Music
         [SerializeField] private GameObject debugCanvas;
 
         private GameObject overlay;
+        private ShopVisual shopVisual;
         private RectTransform safeArea;
         private RectTransform combatPanel;
         private RectTransform outcomePanel;
@@ -55,7 +56,12 @@ namespace Core.Music
             if (gameManager != null)
                 gameManager.RunFinished += ShowOutcome;
             if (festivalRuntime != null) festivalRuntime.OnFestivalBegin += ShowFestival;
-            if (shopRuntime != null) shopRuntime.OnShopBegin += ShowShop;
+            if (shopRuntime != null)
+            {
+                shopRuntime.OnShopBegin += ShowShop;
+                shopRuntime.OnShopChanged += RefreshShop;
+                shopRuntime.OnShopEnd += HideShop;
+            }
         }
 
         private void OnDisable()
@@ -63,7 +69,21 @@ namespace Core.Music
             if (gameManager != null)
                 gameManager.RunFinished -= ShowOutcome;
             if (festivalRuntime != null) festivalRuntime.OnFestivalBegin -= ShowFestival;
-            if (shopRuntime != null) shopRuntime.OnShopBegin -= ShowShop;
+            if (shopRuntime != null)
+            {
+                shopRuntime.OnShopBegin -= ShowShop;
+                shopRuntime.OnShopChanged -= RefreshShop;
+                shopRuntime.OnShopEnd -= HideShop;
+            }
+        }
+
+        private void Update()
+        {
+            if (overlay != null && overlay.activeSelf)
+            {
+                ApplySafeArea();
+                shopVisual?.Tick();
+            }
         }
 
         public void ShowCombat(CombatPhase phase)
@@ -73,6 +93,7 @@ namespace Core.Music
             outcomePanel.gameObject.SetActive(false);
             intermissionPanel.gameObject.SetActive(false);
             combatPanel.gameObject.SetActive(true);
+            shopVisual?.Hide();
             ApplySafeArea();
 
             lastHealth = lastArmor = lastEnemy = lastEnemyHealth = lastCombo = lastMoney = -1;
@@ -179,10 +200,17 @@ namespace Core.Music
 
         private void ShowShop()
         {
-            var player = gameManager == null ? null : gameManager.Player;
-            string stats = player == null ? "" : $"HP {player.Health}/{player.MaxHealth}    |    $ {player.Money}\n\n";
-            ShowIntermission("INTERMISSION", stats + "Shop upgrades will be added next.", "NEXT ARTIST", shopRuntime.Continue);
+            EnsureBuilt();
+            overlay.SetActive(true);
+            combatPanel.gameObject.SetActive(false);
+            outcomePanel.gameObject.SetActive(false);
+            intermissionPanel.gameObject.SetActive(false);
+            ApplySafeArea();
+            shopVisual?.Show();
         }
+
+        private void RefreshShop() => shopVisual?.Refresh();
+        private void HideShop() => shopVisual?.Hide();
 
         private void ShowIntermission(string heading, string body, string label, Action action)
         {
@@ -191,6 +219,7 @@ namespace Core.Music
             combatPanel.gameObject.SetActive(false);
             outcomePanel.gameObject.SetActive(false);
             intermissionPanel.gameObject.SetActive(true);
+            shopVisual?.Hide();
             ApplySafeArea();
             intermissionTitle.text = heading;
             intermissionBody.text = body;
@@ -205,6 +234,7 @@ namespace Core.Music
             combatPanel.gameObject.SetActive(false);
             intermissionPanel.gameObject.SetActive(false);
             outcomePanel.gameObject.SetActive(true);
+            shopVisual?.Hide();
             ApplySafeArea();
             outcomeText.text = won ? "FESTIVALS CLEARED" : "GAME OVER";
             outcomeText.color = won ? Gold : Red;
@@ -306,6 +336,7 @@ namespace Core.Music
             button.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex));
             MakeText(replay.rectTransform, "Label", "RESTART RUN", 0, 0, 1, 1, 32, TextAnchor.MiddleCenter);
             outcomePanel.gameObject.SetActive(false);
+            if (shopRuntime != null) shopVisual = new ShopVisual(safeArea, font, shopRuntime);
             overlay.SetActive(false);
         }
 

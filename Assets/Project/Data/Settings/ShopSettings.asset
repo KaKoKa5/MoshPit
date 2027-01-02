@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40edef4d1e29a06a6157bb9826abda29, type: 3}
+  m_Name: ShopSettings
+  m_EditorClassIdentifier: Core::Core.Data.ShopSettingsData
+  <Upgrades>k__BackingField:
+  - <Kind>k__BackingField: 0
+    <Amount>k__BackingField: 5
+    <BasePrice>k__BackingField: 3
+    <PriceIncreasePercent>k__BackingField: 0
+  - <Kind>k__BackingField: 1
+    <Amount>k__BackingField: 1
+    <BasePrice>k__BackingField: 5
+    <PriceIncreasePercent>k__BackingField: 50
+  - <Kind>k__BackingField: 2
+    <Amount>k__BackingField: 25
+    <BasePrice>k__BackingField: 6
+    <PriceIncreasePercent>k__BackingField: 50
+  - <Kind>k__BackingField: 3
+    <Amount>k__BackingField: 2
+    <BasePrice>k__BackingField: 4
+    <PriceIncreasePercent>k__BackingField: 50
+  <PassiveSlots>k__BackingField: 3
+  <RerollPrice>k__BackingField: 5
+  <CommonWeight>k__BackingField: 70
+  <UncommonWeight>k__BackingField: 25
+  <RareWeight>k__BackingField: 5
+  <Passives>k__BackingField:
+  - {fileID: 11400000, guid: e1d3103a0eb5ea05595464d7f68427d3, type: 2}
+  - {fileID: 11400000, guid: b9ca0dcd7311f5780005802d57015c09, type: 2}
+  - {fileID: 11400000, guid: 2cf5f14f73a3a1f4a0b43fdf7c686bee, type: 2}
+  - {fileID: 11400000, guid: 4fd2b4d86eac6ff3b9297c1eb75a8922, type: 2}
+  - {fileID: 11400000, guid: 10de1e69e4c89207b9d9812e44f9ac38, type: 2}
+  - {fileID: 11400000, guid: d67ff2e673479635c40ea34f2c7fec88, type: 2}

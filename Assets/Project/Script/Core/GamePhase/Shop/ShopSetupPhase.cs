@@ -4,12 +4,17 @@ using UnityEngine;
 
 namespace Core.GamePhase
 {
-    public class ShopSetupPhase : Phase<bool>
+    public sealed class ShopSetupPhase : Phase<bool>
     {
+        public ShopRuntime Shop { get; }
+
+        public ShopSetupPhase(ShopRuntime shop) => Shop = shop;
+
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            // Temporary: advance on the next frame until this system is implemented.
             await Awaitable.NextFrameAsync(token);
+            if (Shop == null || !Shop.Player.IsAlive) return false;
+            new ShopLogic(Shop).Prepare();
             return true;
         }
     }

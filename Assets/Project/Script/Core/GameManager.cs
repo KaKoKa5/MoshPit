@@ -11,6 +11,7 @@ namespace Core
         [SerializeField] private FestivalData[] festivals;
         [SerializeField] private FestivalRuntime festivalRuntime;
         [SerializeField] private PlayerSettingsData playerSettings;
+        [SerializeField] private ShopSettingsData shopSettings;
 
         public event Action<bool> RunFinished;
         public PlayerRuntime Player { get; private set; }
@@ -19,9 +20,9 @@ namespace Core
         private async void Start()
         {
             if (festivals == null || festivals.Length == 0 ||
-                festivalRuntime == null || artistsPerFestival <= 0)
+                festivalRuntime == null || shopSettings == null || artistsPerFestival <= 0)
             {
-                Debug.LogError("Configure the festivals and FestivalRuntime in GameManager");
+                Debug.LogError("Configure festivals, FestivalRuntime and ShopSettings in GameManager");
                 return;
             }
 
@@ -30,6 +31,7 @@ namespace Core
 
             var player = new PlayerRuntime(playerSettings);
             Player = player;
+            var shop = new ShopRuntime(player, shopSettings);
 
             for (int festival = 0; festival < festivals.Length; festival++)
             {
@@ -66,10 +68,10 @@ namespace Core
                         if (artist + 1 == artistsPerFestival)
                             continue;
 
-                        if (!await PhaseFlow.Run<ShopSetupPhase>())
+                        if (!await PhaseFlow.Run(new ShopSetupPhase(shop)))
                             return;
 
-                        if (!await PhaseFlow.Run<ShopPhase>())
+                        if (!await PhaseFlow.Run(new ShopPhase(shop)))
                             return;
                     }
 
